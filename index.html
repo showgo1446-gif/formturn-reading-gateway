@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f7f6">
+  <meta name="description" content="読解調査フォームへの入口です。初回に割り当てられたフォームへ移動します。">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <title>読解調査フォームへのご案内</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173331;
+      --muted: #536b68;
+      --teal: #087e78;
+      --teal-dark: #05635f;
+      --line: #d8e4e1;
+      --paper: #ffffff;
+      --wash: #f4f7f6;
+      --note: #eff7f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(24px, 7vw, 72px) 18px;
+      background: var(--wash);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    main {
+      width: min(100%, 560px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(25px, 6vw, 44px);
+      box-shadow: 0 14px 36px rgba(23, 51, 49, .07);
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      color: var(--teal-dark);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .eyebrow img { width: 30px; height: 30px; border-radius: 8px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 5vw, 1.9rem);
+      line-height: 1.45;
+      letter-spacing: .01em;
+    }
+    .lead {
+      margin: 16px 0 24px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+    .status {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal);
+      border-radius: 9px;
+      background: var(--note);
+      padding: 14px 16px;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+    .spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin-right: 8px;
+      vertical-align: -2px;
+      border: 2px solid #b8d8d3;
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    .privacy {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: .91rem;
+      line-height: 1.75;
+    }
+    .fallback {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .fallback h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+    .fallback p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+    .links { display: grid; gap: 10px; }
+    .links a {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--teal);
+      border-radius: 9px;
+      padding: 11px 16px;
+      color: var(--teal-dark);
+      background: white;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .links a:hover, .links a:focus-visible {
+      background: var(--note);
+      outline: 3px solid rgba(8, 126, 120, .2);
+      outline-offset: 2px;
+    }
+    .hidden { display: none; }
+    .fineprint {
+      margin: 18px 0 0;
+      color: #637572;
+      font-size: .82rem;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><img src="logo.svg" alt=""><span>読解調査</span></div>
+    <h1>調査フォームへ移動します</h1>
+    <p class="lead">割り当てられたMicrosoft Formsを開いています。自動で移動しない場合は、下のリンクをお使いください。</p>
+    <div class="status" id="status" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>フォームを準備しています…
+    </div>
+    <p class="privacy">入口ページでは、氏名などの個人情報や回答内容を入力・収集しません。初回に決まったフォームの番号だけを、このブラウザ内に保存します。</p>
+
+    <section class="fallback" id="fallback" aria-labelledby="fallback-title">
+      <h2 id="fallback-title">手動で開く場合</h2>
+      <p>通常は自動で移動します。ブラウザの保存機能を利用できない場合は、どちらかを選んでください。</p>
+      <div class="links">
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRUQzVIVVJPUVEzRzUzRFZKSjNCM1FWRDE3Ti4u">フォーム1を開く</a>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRURDNXNEIzVUxIU09DTU1PRzIyN1JQTlE4Uy4u">フォーム2を開く</a>
+      </div>
+      <p class="fineprint">割当てはブラウザごとに独立してランダムに決まり、すべての回答者を通じた交互割当てや人数の均等化は行いません。ブラウザの保存データを消した場合、プライベートブラウズを使う場合、または別のブラウザ・端末から開く場合は、新しい割当てになります。</p>
+    </section>
+    <noscript>
+      <p class="privacy">自動転送にはJavaScriptが必要です。上のリンクからフォームを選んでください。選択はこのブラウザには記録されません。</p>
+    </noscript>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const forms = [
+        'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRUQzVIVVJPUVEzRzUzRFZKSjNCM1FWRDE3Ti4u',
+        'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRURDNXNEIzVUxIU09DTU1PRzIyN1JQTlE4Uy4u'
+      ];
+      const storageKey = 'reading-study-form-assignment-v1';
+      const status = document.getElementById('status');
+      const fallback = document.getElementById('fallback');
+      try {
+        let assigned = localStorage.getItem(storageKey);
+        if (assigned !== '0' && assigned !== '1') {
+          assigned = Math.random() < 0.5 ? '0' : '1';
+          localStorage.setItem(storageKey, assigned);
+        }
+        status.innerHTML = '<span class="spinner" aria-hidden="true"></span>割り当て済みのフォームへ移動しています…';
+        window.location.replace(forms[Number(assigned)]);
+      } catch (error) {
+        status.textContent = 'このブラウザでは割当てを保存できないため、自動転送を停止しました。下のリンクからフォームを選んでください。';
+        fallback.classList.remove('hidden');
+      }
+    })();
+  </script>
+</body>
+</html>
