@@ -146,8 +146,8 @@
       <h2 id="fallback-title">手動で開く場合</h2>
       <p>通常は自動で移動します。ブラウザの保存機能を利用できない場合は、どちらかを選んでください。</p>
       <div class="links">
-        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRUQzVIVVJPUVEzRzUzRFZKSjNCM1FWRDE3Ti4u">フォーム1を開く</a>
-        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRURDNXNEIzVUxIU09DTU1PRzIyN1JQTlE4Uy4u">フォーム2を開く</a>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRUNEc4NjVJN0k4WjZXUUQwWVFDUzJZS0VDVC4u">フォームAを開く</a>
+        <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRURE4zSk9TMUcwQkVSUkhMRkNWN0JUUDJaVC4u">フォームBを開く</a>
       </div>
       <p class="fineprint">割当てはブラウザごとに独立してランダムに決まり、すべての回答者を通じた交互割当てや人数の均等化は行いません。ブラウザの保存データを消した場合、プライベートブラウズを使う場合、または別のブラウザ・端末から開く場合は、新しい割当てになります。</p>
     </section>
@@ -159,10 +159,10 @@
     (() => {
       'use strict';
       const forms = [
-        'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRUQzVIVVJPUVEzRzUzRFZKSjNCM1FWRDE3Ti4u',
-        'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRURDNXNEIzVUxIU09DTU1PRzIyN1JQTlE4Uy4u'
+        'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRUNEc4NjVJN0k4WjZXUUQwWVFDUzJZS0VDVC4u',
+        'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUNJpAY2C0mET8ThXlNfyhso7I3h3spEiTXAGVWEILRURE4zSk9TMUcwQkVSUkhMRkNWN0JUUDJaVC4u'
       ];
-      const storageKey = 'reading-study-form-assignment-v1';
+      const storageKey = 'reading-study-form-assignment-v2';
       const status = document.getElementById('status');
       const fallback = document.getElementById('fallback');
       try {
